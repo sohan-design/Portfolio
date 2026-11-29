@@ -1,10 +1,10 @@
 # Rebranding Journey
 
-**Building a brand that stays new**
+**From a legacy LMS to a modern training solution**
 
 Case study · [B2B Trainer Dashboard](http://localhost:5173/work/b2b-trainer-dashboard)
 
-I reimagined the company’s new vision to its brand and products.
+I reimagined Edmingle’s brand to build trust, reflect its ambitions, and stay consistent across the internet.
 
 | | |
 | --- | --- |
@@ -24,29 +24,29 @@ I reimagined the company’s new vision to its brand and products.
 
 With time, the vision and goals of the company elevated to a wider approach. And to correspond that, a brand and product were absolutely needed for growth and scale. The older brand didn't get the people's trust in first look. As well as, the product didn't feel ready for a launch to the international world.
 
-**Old branding** — Didn’t earn trust at first glance.
-
-**No brand and design systems** — Nothing built to scale an international launch.
-
-> The product was built for sales. No brand recognition or self onboarding or a scalable system was present to grow further.
+> Edmingle’s outdated brand no longer reflected its growing ambitions, making it harder to build trust, communicate value, and establish a strong market presence.
 
 ### Good
 
-- Extensive utilitarian suite for LMS
+- Sales were alright
 - Customizability
-- White-labelled
+- White-labelled but lacked self brand
 
 ### Bad
 
-- Search and discoverability
-- Brand value
-- No design system
+- Navigation and discoverability
+- Brand value and presence on the internet
+- No scalable branding rules
 
 ---
 
-## 01 — We rebuilt the whole brand with a new logo, website and the revamped products.
+## 01 — Rebranding Edmingle
 
-The company had outgrown a sales-led look. I treated the logo, marketing site, and product chrome as one system so the brand felt the same from first glance to inside the dashboard.
+Building a brand that reflects the company's ambitions.
+
+- **Visual identity:** Created a modern, trustworthy identity that reflected Edmingle's evolving vision and positioned it as a more mature LMS platform.
+- **Brand consistency:** Established a standardized visual language that could scale with the company and remain relevant over time.
+- **Digital presence:** Revamped the website and digital touchpoints to create a stronger, more cohesive brand presence across the internet.
 
 [Visit live website](https://edmingle.com)
 
@@ -54,11 +54,13 @@ The company had outgrown a sales-led look. I treated the logo, marketing site, a
 
 ---
 
-## 02 — For the international market, the products were revamped
+## 02 — Reimagining the Product Experience
 
-That work included the enterprise B2B dashboard for training, a learner dashboard, and a learner mobile app which ran on Flutter.
+Making a powerful LMS simpler and easier to use.
 
-A new logo was not enough for trainers outside the first market. I rebuilt the enterprise admin that trainers and managers live in, then carried that system into the learner dashboard and the Flutter learner app. The B2B dashboard stopped being a legacy tool someone had to be trained on. A new customer could see the operation, onboard themselves, and run training without a specialist on the call.
+- **Improved UI & UX:** Modernized the interface with clearer visual hierarchy, consistent components, and more intuitive interactions.
+- **Better navigation:** Simplified the information architecture to help users navigate complex workflows with less effort.
+- **Feature discoverability:** Made essential features easier to find and understand, helping users get more value from the platform independently.
 
 ![The same film still, marking the product revamp](/assets/case-study-trainer-dashboard/draft-cover.png)
 

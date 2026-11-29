@@ -47,9 +47,21 @@ html[data-theme="dark"] .cs-draft .cs-panel {
   font-variation-settings: normal;
 }
 
+/* Same 1920px shell as home, about, and works (--nav-max).
+   Center on the viewport (100vw already excludes the stable gutter) so the
+   column lines up with the fixed nav. Clamp the offset so the panel scrollbar
+   cannot push the shell into a horizontal scroll. */
 .cs-draft .cs-content {
-  max-width: none;
-  margin: 0;
+  --td-shell: min(100%, var(--nav-max));
+  max-width: var(--nav-max);
+  width: var(--td-shell);
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: max(0px, min(
+    calc((100vw - min(100vw, var(--nav-max))) / 2),
+    calc(100% - var(--td-shell))
+  ));
+  margin-right: 0;
   padding: 0;
   padding-inline: var(--td-gutter);
   box-sizing: border-box;
@@ -377,6 +389,86 @@ html[data-theme="dark"] .cs-draft .cs-panel {
   color: var(--td-text-primary);
 }
 
+/* Three-up shifts — same type voice as .td-split, open (no icons / no card). */
+.cs-draft .td-pillars {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 40px 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 80px;
+  width: 100%;
+  max-width: 1158px;
+  box-sizing: border-box;
+}
+
+.cs-draft .td-pillar {
+  margin: 0;
+  min-width: 0;
+}
+
+.cs-draft h3.td-pillar-title {
+  margin: 0 0 8px;
+  font-family: var(--font);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: -0.48px;
+  color: var(--td-text-primary);
+}
+
+.cs-draft p.td-pillar-label {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.28px;
+  color: var(--td-text-muted);
+}
+
+.cs-draft p.td-pillar-desc {
+  margin: 16px 0 0;
+  max-width: 28em;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.28px;
+  color: var(--td-text-muted);
+}
+
+/* Static three-up stills — carousel tile look, not zoomable. */
+.cs-draft .td-still-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 1190px;
+  margin: 48px 0 0;
+  box-sizing: border-box;
+}
+
+.cs-draft .td-still {
+  margin: 0;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--td-figure-bg);
+}
+
+.cs-draft .td-still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 .cs-draft h2.td-h {
   margin: 16px 0 0;
   max-width: 720px;
@@ -407,6 +499,52 @@ html[data-theme="dark"] .cs-draft .cs-panel {
   line-height: 1.4;
   letter-spacing: -0.8px;
   color: var(--td-text-primary);
+}
+
+/* Section deck under short titles — sits between h2 and detail points. */
+.cs-draft p.td-dek {
+  margin: 16px 0 0;
+  max-width: 560px;
+  font-family: var(--font);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -1.2px;
+  color: var(--td-text-primary);
+}
+
+.cs-draft ul.td-points {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cs-draft ul.td-points li {
+  margin: 0;
+}
+
+.cs-draft p.td-point-label {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.48px;
+  color: var(--td-text-primary);
+}
+
+.cs-draft p.td-point-desc {
+  margin: 6px 0 0;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.28px;
+  color: var(--td-text-muted);
 }
 
 .cs-draft p.td-cta-wrap {
@@ -456,6 +594,7 @@ html[data-theme="dark"] .cs-draft .cs-panel {
   flex-wrap: wrap;
   gap: 40px 80px;
   margin-top: 40px;
+  padding-top: 40px;
 }
 
 .cs-draft .td-split h3 {
@@ -583,9 +722,30 @@ html[data-theme="dark"] .cs-draft .cs-panel {
     letter-spacing: -1.8px;
   }
 
+  .cs-draft p.td-dek {
+    font-size: 22px;
+    letter-spacing: -1.1px;
+  }
+
   .cs-draft p.td-pull {
     font-size: 36px;
     letter-spacing: -1.8px;
+  }
+
+  .cs-draft .td-pillars {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: none;
+  }
+
+  .cs-draft .td-still-grid {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .cs-draft .td-still {
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 }
 
@@ -635,6 +795,11 @@ html[data-theme="dark"] .cs-draft .cs-panel {
   .cs-draft h2.td-h {
     font-size: 32px;
     letter-spacing: -1.6px;
+  }
+
+  .cs-draft p.td-dek {
+    font-size: 20px;
+    letter-spacing: -1px;
   }
 
   .cs-draft p.td-pull {
