@@ -696,7 +696,7 @@ html[data-theme='dark'] .ab-photo {
   opacity: 0.75;
 }
 
-/* Shelf stays inside the 2160 shell — match project card columns (3-up + 48px gap). */
+/* Shelf stays inside the 1920 shell — match project card columns (3-up + 48px gap). */
 .ab-page .hp2-shelf {
   --hp2-shelf-pad: var(--ab-gutter, 120px);
   --hp2-shelf-gap: 48px;

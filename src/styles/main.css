@@ -63,7 +63,7 @@
   --max-w: 837px;
   --page-pad: 24px;
   /* Shared site chrome — home / about / works / case studies all use this shell. */
-  --nav-max: 2160px;
+  --nav-max: 1920px;
   --nav-gutter: 120px;
   --ab-gutter: var(--nav-gutter);
   --wg-gutter: var(--nav-gutter);
@@ -353,7 +353,7 @@ a:where(.btn-primary, .nav-link, .nav-social a, .social a, .cs-nav-item, .cs-nav
 button { font: inherit; cursor: pointer; }
 
 body {
-  max-width: 2160px;
+  max-width: var(--nav-max);
   margin-left: auto;
   margin-right: auto;
 }
@@ -1149,7 +1149,7 @@ html[data-theme='dark'] .site-cta--dither {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  max-width: calc(var(--max-w, 2160px) + var(--cta-gutter) * 2);
+  max-width: calc(var(--max-w, 837px) + var(--cta-gutter) * 2);
   margin: 0 auto;
   padding: clamp(40px, 6vw, 72px) var(--cta-gutter) clamp(28px, 4vw, 40px);
   box-sizing: border-box;
