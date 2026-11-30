@@ -1,8 +1,10 @@
-# Edmingle Learner Experience Revamp
+# Designing for White Label
 
 **Transforming an overlooked LMS experience into a product differentiator.**
 
-Case study · [White-Label Evolution](http://localhost:5173/work/white-label-evolution)
+Case study · [Designing for White Label](http://localhost:5173/work/white-label-evolution)
+
+![Modernized learner product collage](/assets/case-study-white-label/cover-after.png)
 
 Product Design · EdTech · B2B SaaS
 

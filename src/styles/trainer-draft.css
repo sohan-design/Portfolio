@@ -590,6 +590,10 @@ html[data-theme="dark"] .cs-draft .cs-panel {
   color: var(--td-pull);
 }
 
+#caseStudyWhitelabel p.td-pull {
+  color: var(--td-text-primary);
+}
+
 .cs-draft .td-split {
   display: flex;
   flex-wrap: wrap;
