@@ -671,7 +671,8 @@ function initCopyEmail() {
         b2c: '/work/b2c-learner-app',
         ios: '/work/putting-common-sense-back-into-ios',
         'ai-process': '/work/design-engineering-the-new-ai-process',
-        'tech-for-humans': '/work/tech-for-humans'
+        'tech-for-humans': '/work/tech-for-humans',
+        'app-graphics': '/work/app-graphics-automation'
       };
       var modals = {};
       Array.prototype.forEach.call(document.querySelectorAll('.pm-overlay'), function (m) {
@@ -717,6 +718,17 @@ function initCopyEmail() {
       });
 
     })();
+
+    // ---------- Live-tool embeds (poster → iframe on click) ----------
+    Array.prototype.forEach.call(document.querySelectorAll('[data-embed]'), function (fig) {
+      var btn = fig.querySelector('[data-embed-launch]');
+      var frame = fig.querySelector('.cs-embed-live');
+      if (!btn || !frame) return;
+      btn.addEventListener('click', function () {
+        frame.src = frame.getAttribute('data-src');
+        fig.classList.add('is-live');
+      });
+    });
 
     // ---------- Image lightbox / preview ----------
     // Click any zoomable case-study figure to preview it enlarged over a dark

@@ -17,6 +17,7 @@ const MPA_ROUTES = [
   '/work/putting-common-sense-back-into-ios',
   '/work/design-engineering-the-new-ai-process',
   '/work/tech-for-humans',
+  '/work/app-graphics-automation',
 ];
 
 function isViteInternalPath(pathname) {
@@ -84,6 +85,7 @@ export default defineConfig({
         // points at a directory Vite tries to read as an asset.
         ios: resolve(__dirname, 'work/putting-common-sense-back-into-ios/index.html'),
         aiProcess: resolve(__dirname, 'work/design-engineering-the-new-ai-process/index.html'),
+        appGraphics: resolve(__dirname, 'work/app-graphics-automation/index.html'),
         techForHumans: resolve(__dirname, 'work/tech-for-humans/index.html'),
       },
     },
