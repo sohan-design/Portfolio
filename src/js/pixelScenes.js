@@ -322,13 +322,15 @@ var dotsea = {
     // Striped sun, sitting on the horizon.
     var sr = Math.round(rows * 0.26);
     var scx = Math.round(cols * 0.5);
+    // The sun sits right of the two-thirds line (72% across); the sea keeps its centred vanishing point.
+    var sunX = Math.round(cols * 0.72);
     for (var y = hz - sr; y < hz; y++) {
       var dy = hz - y;
       var gapBand = (sr - dy) / sr;
       var stripe = ((y + Math.floor(t * 4)) % 5) < Math.floor(gapBand * 3.2);
       if (stripe && gapBand > 0.35) continue;
       var half = Math.floor(Math.sqrt(sr * sr - dy * dy));
-      for (var x = scx - half; x <= scx + half; x++) {
+      for (var x = sunX - half; x <= sunX + half; x++) {
         // Solid red; the top rim is dithered darker so the curve reads smooth.
         s.set(x, y, dy > sr - 2 && bayer(x, y) < 0.5 ? RED_D : RED);
       }
