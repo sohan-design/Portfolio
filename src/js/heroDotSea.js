@@ -1,7 +1,7 @@
 /**
- * Homepage hero: the dot-sea pixel scene, between the intro copy and the
- * statue. Its height is fitted so the first screen ends exactly at the
- * bottom edge of the viewport.
+ * Homepage hero: the dot-sea pixel scene, between the intro copy and the next
+ * section. Its height is fitted so the first screen ends exactly at the bottom
+ * edge of the viewport. Desktop only (phones keep their original layout).
  */
 import { dotsea, runScene } from './pixelScenes.js';
 
@@ -13,7 +13,7 @@ function fitHeight(scene) {
 }
 
 function boot() {
-  if (window.matchMedia && matchMedia("(max-width: 480px)").matches) return;
+  if (window.matchMedia && matchMedia('(max-width: 480px)').matches) return;
   var scene = document.querySelector('[data-hero-dotsea]');
   if (!scene || scene.dataset.ready) return;
   scene.dataset.ready = '1';

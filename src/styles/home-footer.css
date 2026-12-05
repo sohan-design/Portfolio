@@ -1,0 +1,30 @@
+/* Staging homepage footer: Say hello wordmark (src/js/homeFooter.js). */
+
+/* The wordmark sits where the park scene did, with the canvas carrying the headroom above the word (so scattered pixels are not clipped). */
+body[data-page='home'] .cta-scene--hello {
+  position: relative;
+  /* Full page width; the word itself is inset to the text column in the script. */
+  width: 100%;
+  margin-top: clamp(-64px, -3vw, -24px);
+  pointer-events: none;
+}
+
+body[data-page='home'] .cta-scene--hello .cta-scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* Desktop: wordmark, "Currently in" label, new title, no copyright line. */
+@media (min-width: 481px) {
+  body[data-page='home'] .cta-scene:not(.cta-scene--hello) { display: none; }
+  body[data-page='home'] .hf-m { display: none; }
+  body[data-page='home'] .site-cta .cta-colophon { display: none; }
+}
+
+/* Phones (<=480px): untouched — original park scene, number and "Contact me". */
+@media (max-width: 480px) {
+  body[data-page='home'] .cta-scene--hello { display: none; }
+  body[data-page='home'] .hf-d { display: none; }
+}

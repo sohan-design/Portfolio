@@ -225,21 +225,29 @@ var wordmark = {
   desc: 'A giant pixel wordmark sitting on the page edge. Every pixel scatters away from your cursor and springs back.',
   interactive: true,
   rowsFor: function (cols) {
-    var s = Math.max(2, Math.floor((cols * 0.92) / 52));
+    // The word fills the content width; the scene has side padding (padCols) so
+    // scattered pixels have room and are not clipped at the edges.
+    var inner = cols - 2 * (this.padCols || 0);
+    var s = Math.max(2, Math.floor(inner / 50));
     this.scale = s;
-    return 7 * s + s * 2;
+    // Extra rows above the word so pixels scattered upward are not clipped.
+    return 7 * s + s * 6;
   },
   setup: function (s) {
     var sc = this.scale;
     var text = 'SAY HELLO';
-    var total = 52 * sc;
-    var x0 = Math.round((s.cols - total) / 2);
+    // The word is 50 units wide at this scale; spread any spare columns over the
+    // 7 letter gaps so it sits flush with both edges of the scene.
+    var pad = this.padCols || 0;
+    var free = Math.max(0, s.cols - 2 * pad - 50 * sc);
+    var extra = Math.floor(free / 7);
+    var rem = free - extra * 7;
     var y0 = s.rows - 7 * sc;
     var parts = [];
-    var cx = x0;
+    var cx = pad;
     for (var i = 0; i < text.length; i++) {
       var ch = text[i];
-      if (ch === ' ') { cx += 3 * sc; continue; }
+      if (ch === ' ') { cx += 3 * sc + rem; continue; }
       var g = GLYPHS[ch];
       for (var gy = 0; gy < 7; gy++) {
         for (var gx = 0; gx < 5; gx++) {
@@ -255,10 +263,9 @@ var wordmark = {
           }
         }
       }
-      cx += 6 * sc;
+      cx += 6 * sc + extra;
     }
     this.parts = parts;
-    this.cursor = { x: cx - sc + sc, y: y0 + 4 * sc, w: sc * 2, h: sc * 3 };
     this.mouse = null;
   },
   pointer: function (x, y) { this.mouse = x == null ? null : { x: x, y: y }; },
@@ -285,8 +292,6 @@ var wordmark = {
       p.y += p.vy;
       s.set(Math.round(p.x), Math.round(p.y), p.c);
     }
-    // Blinking red block cursor after the word.
-    if (Math.floor(t * 1.6) % 2 === 0) s.rect(this.cursor.x, this.cursor.y, this.cursor.w, this.cursor.h, RED);
   },
 };
 
@@ -484,9 +489,12 @@ export function runScene(v, scene, canvas, reduce, opts) {
   }
 
   function layout() {
-    var w = bleed();
-    var cell = Math.max(4, Math.round(w / 300));
+    var contain = !!(opts && opts.contain);
+    var w = contain ? scene.getBoundingClientRect().width : bleed();
+    var padPx = contain && opts.pad ? Math.max(0, opts.pad()) : 0;
+    var cell = Math.max(4, Math.round((w - 2 * padPx) / (contain ? 270 : 300)));
     var cols = Math.max(60, Math.round(w / cell));
+    v.padCols = padPx ? Math.round(padPx / (w / cols)) : 0;
     var fit = opts && opts.fitHeight ? opts.fitHeight() : 0;
     var rows = fit ? Math.max(24, Math.round(fit / (w / cols))) : v.rowsFor ? v.rowsFor(cols) : Math.round(cols * v.ratio);
     surf = new Surface(cols, rows);
