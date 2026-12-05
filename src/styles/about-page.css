@@ -337,6 +337,13 @@ html[data-theme='dark'] .ab-shelf--marquee {
   margin-top: 56px;
 }
 
+/* Portrait video — tall tile that fits inside the 400px strip */
+.ab-shelf--marquee .ab-tile--tall {
+  width: 216px;
+  aspect-ratio: 9 / 16;
+  margin-top: 8px;
+}
+
 /* Solid colour blocks */
 .ab-accent {
   flex: none;
@@ -379,6 +386,7 @@ html[data-theme='dark'] .ab-accent--v2 {
   .ab-shelf--marquee .ab-tile--v0 { width: 260px; margin-top: 16px; }
   .ab-shelf--marquee .ab-tile--v1 { width: 180px; margin-top: 80px; }
   .ab-shelf--marquee .ab-tile--v2 { width: 220px; margin-top: 40px; }
+  .ab-shelf--marquee .ab-tile--tall { width: 150px; margin-top: 6px; }
   .ab-accent--v0 { width: 60px; height: 60px; margin-top: 190px; }
   .ab-accent--v1 { width: 44px; height: 44px; margin-top: 28px; }
   .ab-accent--v2 { width: 84px; height: 84px; margin-top: 176px; }

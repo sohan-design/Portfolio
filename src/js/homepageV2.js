@@ -342,7 +342,7 @@ function initAboutMarquee(shelf) {
   // Bento rhythm: each photo gets a size variant + a small colour block after it.
   var unit = [];
   originals.forEach(function (card, i) {
-    card.classList.add('ab-tile', 'ab-tile--v' + (i % 3));
+    card.classList.add('ab-tile', 'ab-tile--' + (card.getAttribute('data-tile') || 'v' + (i % 3)));
     track.appendChild(card);
     unit.push(card);
     var accent = document.createElement('span');
@@ -370,12 +370,32 @@ function initAboutMarquee(shelf) {
   var reduce =
     window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Videos play only while the pointer is over their tile (clones included).
+  var hoverVideo = null;
+  function stopHoverVideo() {
+    if (hoverVideo) {
+      hoverVideo.pause();
+      hoverVideo = null;
+    }
+  }
+  track.addEventListener('mouseover', function (e) {
+    var tile = e.target.closest ? e.target.closest('.ab-tile') : null;
+    var v = tile ? tile.querySelector('video') : null;
+    if (v === hoverVideo) return;
+    stopHoverVideo();
+    if (!v || reduce) return;
+    hoverVideo = v;
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function () {});
+  });
+  track.addEventListener('mouseleave', stopHoverVideo);
+
   var state = {
     loopWidth: 0,
     offset: 0,
     paused: false,
     hover: false,
-    speed: 0.55,
+    speed: 1.1,
     last: 0,
   };
   shelf._abMarquee = state;
