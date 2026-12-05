@@ -1,0 +1,29 @@
+/* About page footer: Night shift skyline (src/js/aboutFooter.js). */
+
+/* Night scene sits where the park scene did; same pull-up under the copy. */
+body[data-page='about'] .cta-scene--night {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(-80px, -4vw, -24px);
+  pointer-events: none;
+}
+
+body[data-page='about'] .cta-scene--night .cta-scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* Desktop: skyline, "Currently in" label and "Bengaluru, shipping at midnight" title. */
+@media (min-width: 481px) {
+  body[data-page='about'] .cta-scene:not(.cta-scene--night) { display: none; }
+  body[data-page='about'] .ab-ft-m { display: none; }
+  body[data-page='about'] .site-cta .cta-colophon { display: none; }
+}
+
+/* Phones (<=480px): untouched — original park scene and "Contact me". */
+@media (max-width: 480px) {
+  body[data-page='about'] .cta-scene--night { display: none; }
+  body[data-page='about'] .ab-ft-d { display: none; }
+}

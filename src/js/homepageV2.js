@@ -390,6 +390,29 @@ function initAboutMarquee(shelf) {
   });
   track.addEventListener('mouseleave', stopHoverVideo);
 
+  // Warm each video once (muted play, then back to frame 0) so the first hover
+  // doesn't pay for decoder start-up.
+  function warmVideos() {
+    if (reduce) return;
+    Array.prototype.forEach.call(track.querySelectorAll('video'), function (v) {
+      if (v.dataset.warm) return;
+      v.dataset.warm = '1';
+      var go = function () {
+        var pr = v.play();
+        if (pr && pr.then) {
+          pr.then(function () {
+            if (v !== hoverVideo) {
+              v.pause();
+              v.currentTime = 0;
+            }
+          }).catch(function () {});
+        }
+      };
+      if (v.readyState >= 2) go();
+      else v.addEventListener('loadeddata', go, { once: true });
+    });
+  }
+
   var state = {
     loopWidth: 0,
     offset: 0,
@@ -429,6 +452,7 @@ function initAboutMarquee(shelf) {
       state.offset = state.offset % state.loopWidth;
     }
     track.style.transform = 'translate3d(' + -state.offset + 'px,0,0)';
+    warmVideos();
   }
 
   rebuild();

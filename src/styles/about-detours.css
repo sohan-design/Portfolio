@@ -1,0 +1,64 @@
+/* About "detours" section: staircase (src/js/aboutDetours.js). Desktop only. */
+
+/* The title is plain text colour here, not the yellow pull-quote colour. */
+.ad-live .ab-pull {
+  margin-bottom: 56px;
+  color: var(--text);
+}
+
+/* ---------- Staircase ---------- */
+.ad-stairs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 0;
+}
+.ad-step { display: grid; align-content: end; }
+.ad-step-text { padding: 0 24px 22px 0; }
+
+.ad-col-n {
+  margin: 0 0 8px;
+  font: 600 12px/1 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: #4d8bff;
+}
+.ad-col-t { margin: 0 0 10px; font-size: 24px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); }
+.ad-col-p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--text-secondary); }
+
+.ad-step-block {
+  position: relative;
+  border-radius: 14px 14px 0 0;
+  background-color: #1230e0;
+  overflow: hidden;
+}
+.ad-step-block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.4) 0 1.4px, transparent 1.6px);
+  background-size: 6px 6px;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 80%);
+  mask-image: linear-gradient(to top, #000, transparent 80%);
+}
+.ad-step-dot {
+  position: absolute;
+  left: 20px;
+  top: 16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.25);
+}
+.ad-step--1 .ad-step-block { height: 56px;  background-color: #0a1f5c; }
+.ad-step--2 .ad-step-block { height: 116px; background-color: #0d2a8f; }
+.ad-step--3 .ad-step-block { height: 176px; background-color: #1230e0; }
+.ad-step--4 .ad-step-block { height: 236px; background-color: #1857f5; }
+
+/* The plain list is replaced by the staircase on desktop; phones keep it as it was. */
+@media (min-width: 481px) {
+  .ad-legacy { display: none; }
+}
+@media (max-width: 480px) {
+  .ad-live { display: none; }
+}
