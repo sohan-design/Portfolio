@@ -229,6 +229,7 @@ var wordmark = {
     // scattered pixels have room and are not clipped at the edges.
     var inner = cols - 2 * (this.padCols || 0);
     var s = Math.max(2, Math.floor(inner / 50));
+    if (s > 2 && inner - 50 * s < 3 * s) s -= 1; // room for the underscore
     this.scale = s;
     // Extra rows above the word so pixels scattered upward are not clipped.
     return 7 * s + s * 6;
@@ -236,12 +237,17 @@ var wordmark = {
   setup: function (s) {
     var sc = this.scale;
     var text = 'SAY HELLO';
-    // The word is 50 units wide at this scale; spread any spare columns over the
-    // 7 letter gaps so it sits flush with both edges of the scene.
+    // The word is 50 units wide at this scale. The spare columns go to a terminal-style
+    // underscore after the word (one letter-gap, then up to 3 units wide), so the
+    // underscore ends flush with the content width; anything left over is spread over
+    // the 7 letter gaps.
     var pad = this.padCols || 0;
     var free = Math.max(0, s.cols - 2 * pad - 50 * sc);
-    var extra = Math.floor(free / 7);
-    var rem = free - extra * 7;
+    var gap = sc;
+    var cursorW = Math.max(sc, Math.min(3 * sc, free - gap));
+    var leftover = Math.max(0, free - gap - cursorW);
+    var extra = Math.floor(leftover / 7);
+    var rem = leftover - extra * 7;
     var y0 = s.rows - 7 * sc;
     var parts = [];
     var cx = pad;
@@ -266,6 +272,8 @@ var wordmark = {
       cx += 6 * sc + extra;
     }
     this.parts = parts;
+    // Underscore: flush with the right edge of the content width, on the bottom row of the glyphs.
+    this.cursor = { x: s.cols - pad - cursorW, y: y0 + 6 * sc, w: cursorW, h: sc };
     this.mouse = null;
   },
   pointer: function (x, y) { this.mouse = x == null ? null : { x: x, y: y }; },
@@ -291,6 +299,9 @@ var wordmark = {
       p.x += p.vx;
       p.y += p.vy;
       s.set(Math.round(p.x), Math.round(p.y), p.c);
+    }
+    if (Math.floor(t * 2) % 2 === 0) {
+      s.rect(this.cursor.x, this.cursor.y, this.cursor.w, this.cursor.h, isDark() ? WHITE : [17, 17, 17]);
     }
   },
 };
