@@ -27,5 +27,16 @@
       "destination": "/work/b2c-learner-app",
       "permanent": true
     }
+  ],
+  "headers": [
+    {
+      "source": "/staging-home",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }

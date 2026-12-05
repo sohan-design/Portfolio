@@ -719,17 +719,6 @@ function initCopyEmail() {
 
     })();
 
-    // ---------- Live-tool embeds (poster → iframe on click) ----------
-    Array.prototype.forEach.call(document.querySelectorAll('[data-embed]'), function (fig) {
-      var btn = fig.querySelector('[data-embed-launch]');
-      var frame = fig.querySelector('.cs-embed-live');
-      if (!btn || !frame) return;
-      btn.addEventListener('click', function () {
-        frame.src = frame.getAttribute('data-src');
-        fig.classList.add('is-live');
-      });
-    });
-
     // ---------- Image lightbox / preview ----------
     // Click any zoomable case-study figure to preview it enlarged over a dark
     // translucent backdrop, its name captioned below, with prev/next arrows to

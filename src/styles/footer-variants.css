@@ -1,0 +1,35 @@
+/* Footer bitmap explorations (src/js/footerVariants.js). */
+.fv {
+  margin-top: clamp(64px, 10vw, 140px);
+  border-top: 1px dashed var(--cta-muted, rgba(127, 127, 127, 0.4));
+}
+
+.fv .cta-num {
+  letter-spacing: 0.02em;
+}
+
+.fv-desc {
+  max-width: 560px;
+  margin: 12px 0 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cta-muted);
+}
+
+.fv-scene {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(-80px, -4vw, -24px);
+  pointer-events: none;
+}
+
+.fv[data-fv='3'] .fv-scene {
+  pointer-events: auto;
+}
+
+.fv-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}

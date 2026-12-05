@@ -1,0 +1,14 @@
+<!--
+  Hero statue, removed from the homepage for now (Dec 2026).
+  Paste back into index.html → the "sohan" hub, after the hero-dotsea div,
+  to restore it. Styles and the pixel-mask animation are still in place:
+    - CSS: .ab-hero-figure (src/styles/about-page.css), .hp2-pixel-frame (src/styles/homepage-v2.css)
+    - JS:  [data-hp2-pixel-frame] in src/js/homepageV2.js
+  Image: /assets/homepage-v2/hero-statue.jpg (also used by footer option 2)
+-->
+          <div class="ab-hero-figure" data-reveal>
+            <figure class="hp2-pixel-frame hp2-pixel-frame--hero" data-hp2-pixel-frame>
+              <img src="/assets/homepage-v2/hero-statue.jpg" alt="Blue classical bust in profile wearing a red visor" width="1500" height="840" />
+              <canvas class="hp2-pixel-mask" aria-hidden="true"></canvas>
+            </figure>
+          </div>

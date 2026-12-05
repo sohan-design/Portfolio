@@ -509,3 +509,187 @@ html[data-theme='dark'] .hp2-shelf-btn:hover:not(:disabled) {
     transition: none;
   }
 }
+
+/* ---------- Motion marquee ---------- */
+.hp2-marquee {
+  --marquee-tile-h: 480px;
+  --marquee-gap: 24px;
+  overflow: hidden;
+  padding: 8px 0;
+}
+
+.hp2-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: var(--marquee-gap);
+  padding-right: var(--marquee-gap);
+  animation: hp2-marquee-scroll 48s linear infinite;
+  animation-play-state: paused;
+}
+
+.hp2-marquee.is-running .hp2-marquee-track { animation-play-state: running; }
+
+@media (hover: hover) {
+  .hp2-marquee:hover .hp2-marquee-track { animation-play-state: paused; }
+}
+
+.hp2-marquee.is-static { overflow-x: auto; }
+.hp2-marquee.is-static .hp2-marquee-track { animation: none; }
+
+.hp2-marquee-tile {
+  flex: 0 0 auto;
+  height: var(--marquee-tile-h);
+  aspect-ratio: 9 / 16;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #111;
+  margin: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.hp2-marquee-tile video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes hp2-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 720px) {
+  .hp2-marquee { --marquee-tile-h: 360px; --marquee-gap: 16px; }
+  .hp2-marquee-tile { border-radius: 22px; }
+}
+
+/* Framed tiles: each animation lives in its own flat, dithered frame.
+   Solid brand colour + the page's pixel-dot texture (same language as the hero). */
+.hp2-marquee-tile.is-framed {
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background-color: var(--frame-base, #050a2e);
+  background-image: var(--frame-bg);
+  box-shadow: none;
+}
+
+/* Pixel-dither: dark dots that fade out toward the top, like the hero's block edge. */
+.hp2-marquee-tile.is-framed::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.45) 0 1.4px, transparent 1.6px);
+  background-size: 6px 6px;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%);
+  mask-image: linear-gradient(to top, #000, transparent 70%);
+  pointer-events: none;
+}
+
+.hp2-marquee-tile.is-framed .hp2-marquee-inner {
+  position: relative;
+  width: 84%;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* Landscape clips get a wider frame so they are not dwarfed. */
+.hp2-marquee-tile.is-framed.is-wide { aspect-ratio: 5 / 4; }
+.hp2-marquee-tile.is-framed.is-wide .hp2-marquee-inner { width: 88%; }
+
+/* Tall clips (phone) get a taller frame and a bigger clip. */
+.hp2-marquee-tile.is-framed.is-tall {
+  aspect-ratio: 17 / 28;
+  height: calc(var(--marquee-tile-h) * 1.1667);
+}
+.hp2-marquee-tile.is-framed.is-tall .hp2-marquee-inner { width: 82%; border-radius: 28px; }
+
+/* Dark mesh gradients built from portfolio colours: hero blue, case-study green, warm orange. */
+.hp2-marquee-tile[data-tone='blue'] {
+  --frame-base: #050a2e;
+  --frame-bg:
+    radial-gradient(75% 60% at 15% 10%, rgba(18, 48, 224, 0.95), transparent 70%),
+    radial-gradient(70% 60% at 100% 55%, rgba(91, 77, 255, 0.7), transparent 70%),
+    radial-gradient(80% 55% at 25% 100%, rgba(0, 121, 255, 0.55), transparent 70%);
+}
+.hp2-marquee-tile[data-tone='green'] {
+  --frame-base: #04140d;
+  --frame-bg:
+    radial-gradient(75% 60% at 85% 8%, rgba(47, 125, 91, 0.95), transparent 70%),
+    radial-gradient(70% 60% at 0% 55%, rgba(25, 182, 166, 0.55), transparent 70%),
+    radial-gradient(80% 55% at 75% 100%, rgba(52, 168, 83, 0.5), transparent 70%);
+}
+.hp2-marquee-tile[data-tone='sunset'] {
+  --frame-base: #1a0a02;
+  --frame-bg:
+    radial-gradient(75% 60% at 12% 8%, rgba(232, 118, 26, 0.95), transparent 70%),
+    radial-gradient(70% 60% at 100% 55%, rgba(255, 77, 109, 0.6), transparent 70%),
+    radial-gradient(80% 55% at 20% 100%, rgba(122, 77, 255, 0.5), transparent 70%);
+}
+
+/* Full-bleed marquee: escapes the page shell's max-width without changing it. */
+.hp2-marquee {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  max-width: 100vw;
+}
+
+/* The 100vw marquee includes the scrollbar width; clip so it never adds a horizontal scrollbar. */
+html { overflow-x: clip; }
+
+/* Hero dot sea (src/js/heroDotSea.js): full-bleed, ends at the viewport bottom. */
+.hero-dotsea {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+.hero-dotsea canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* Mobile (<=480px, the Lumia layout) stays as it was before the Dec 2026
+   homepage changes: no dot sea, no Motion section, no footer options, the
+   hero statue shown, and the original section numbers. */
+@media (min-width: 481px) {
+  .mobile-only,
+  .hero-statue--mobile-only,
+  .num-m { display: none !important; }
+}
+@media (max-width: 480px) {
+  .hero-dotsea,
+  .hp2-motion,
+  .fv,
+  .desktop-only,
+  .num-d { display: none !important; }
+}
+
+/* Desktop hero intro (mobile keeps the original lead + copy). */
+.hero-intro {
+  max-width: 760px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.45;
+  letter-spacing: -0.3px;
+  color: var(--text-secondary);
+}
+.hero-intro a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* Desktop hero intro: 30% less space above (72px -> 50px). Mobile keeps its own. */
+@media (min-width: 481px) {
+  .lumia-hub[data-lumia-hub='sohan'] .ab-section[data-nav-dock] {
+    padding-top: 50px;
+  }
+}
