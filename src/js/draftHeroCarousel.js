@@ -26,6 +26,7 @@ function mountCarousel(root) {
       src: node.getAttribute('src'),
       alt: node.getAttribute('alt') || '',
       shadow: node.getAttribute('data-shadow') || '',
+      tone: node.getAttribute('data-tone') || '',
     });
   });
 
@@ -35,8 +36,10 @@ function mountCarousel(root) {
   img.src = frames[0].src;
   img.setAttribute('draggable', 'false');
   if (frames[0].shadow) root.style.setProperty('--td-figure-shadow', frames[0].shadow);
+  if (frames[0].tone) root.setAttribute('data-tone', frames[0].tone);
   viewport.replaceChildren(img);
 
+  var interval = parseInt(root.getAttribute('data-interval'), 10) || INTERVAL_MS;
   var index = 0;
   var timer = 0;
   var reduceMotion =
@@ -48,6 +51,7 @@ function mountCarousel(root) {
     img.src = frame.src;
     img.alt = frame.alt;
     if (frame.shadow) root.style.setProperty('--td-figure-shadow', frame.shadow);
+    if (frame.tone) root.setAttribute('data-tone', frame.tone);
   }
 
   function tick() {
@@ -57,7 +61,7 @@ function mountCarousel(root) {
   function start() {
     stop();
     if (reduceMotion) return;
-    timer = window.setInterval(tick, INTERVAL_MS);
+    timer = window.setInterval(tick, interval);
   }
 
   function stop() {

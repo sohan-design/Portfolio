@@ -812,3 +812,191 @@ html[data-theme="dark"] .cs-draft .cs-panel {
     letter-spacing: -1.4px;
   }
 }
+
+/* ---------- Framed case-study images ----------
+   Same look as the homepage Motion frames: a dark mesh gradient built from the
+   portfolio's colours with a pixel-dot texture, and the image set inside it.
+   Usage: <figure class="td-figure td-frame" data-tone="blue|indigo|sky"><img ...></figure> */
+.cs-draft .td-figure.td-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: auto;
+  padding: clamp(24px, 5vw, 64px);
+  border-radius: 28px;
+  background-color: var(--frame-base, #050a2e);
+  background-image: var(--frame-bg);
+}
+
+.cs-draft .td-figure.td-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.45) 0 1.4px, transparent 1.6px);
+  background-size: 6px 6px;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%);
+  mask-image: linear-gradient(to top, #000, transparent 70%);
+  pointer-events: none;
+}
+
+.cs-draft .td-figure.td-frame img {
+  position: relative;
+  width: min(100%, 980px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.cs-draft .td-figure.td-frame[data-tone='blue'] {
+  --frame-base: #050a2e;
+  --frame-bg:
+    radial-gradient(75% 60% at 15% 10%, rgba(18, 48, 224, 0.95), transparent 70%),
+    radial-gradient(70% 60% at 100% 55%, rgba(91, 77, 255, 0.7), transparent 70%),
+    radial-gradient(80% 55% at 25% 100%, rgba(0, 121, 255, 0.55), transparent 70%);
+}
+/* Indigo: blue leaning violet. */
+.cs-draft .td-figure.td-frame[data-tone='indigo'] {
+  --frame-base: #070626;
+  --frame-bg:
+    radial-gradient(75% 60% at 15% 10%, rgba(91, 77, 255, 0.9), transparent 70%),
+    radial-gradient(70% 60% at 100% 55%, rgba(18, 48, 224, 0.75), transparent 70%),
+    radial-gradient(80% 55% at 20% 100%, rgba(0, 121, 255, 0.45), transparent 70%);
+}
+/* Sky: lighter, cyan-leaning blue (the portfolio's accent blue). */
+.cs-draft .td-figure.td-frame[data-tone='sky'] {
+  --frame-base: #031330;
+  --frame-bg:
+    radial-gradient(75% 60% at 85% 8%, rgba(0, 121, 255, 0.9), transparent 70%),
+    radial-gradient(70% 60% at 0% 55%, rgba(31, 182, 232, 0.6), transparent 70%),
+    radial-gradient(80% 55% at 75% 100%, rgba(18, 48, 224, 0.5), transparent 70%);
+}
+
+@media (max-width: 720px) {
+  .cs-draft .td-figure.td-frame { border-radius: 18px; padding: 16px; }
+  .cs-draft .td-figure.td-frame img { border-radius: 10px; }
+}
+
+/* ---------- Framed hero carousel ----------
+   The cover carousel inside the same mesh-gradient frame as the section images.
+   The slides keep their own rounded, transparent corners, so the shadow is a
+   drop-shadow on the image rather than a box-shadow on the viewport. */
+.cs-draft .td-hero-carousel.td-hero-framed {
+  position: relative;
+  padding: clamp(24px, 5vw, 72px);
+  border-radius: 28px;
+  background-color: var(--frame-base, #050a2e);
+  background-image: var(--frame-bg);
+  box-shadow:
+    0 0 72px 28px var(--td-figure-shadow),
+    0 28px 56px rgba(0, 0, 0, 0.28);
+  transition: box-shadow 0.08s ease;
+}
+
+.cs-draft .td-hero-carousel.td-hero-framed::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.45) 0 1.4px, transparent 1.6px);
+  background-size: 6px 6px;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%);
+  mask-image: linear-gradient(to top, #000, transparent 70%);
+  pointer-events: none;
+}
+
+.cs-draft .td-hero-framed .td-hero-carousel-viewport {
+  width: min(100%, 784px);
+  margin: 0 auto;
+  aspect-ratio: 1646 / 958;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.cs-draft .td-hero-framed .td-hero-carousel-slide {
+  object-fit: contain;
+  border-radius: 0;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.4));
+}
+
+.cs-draft .td-hero-carousel.td-hero-framed[data-tone='blue'] {
+  --frame-base: #050a2e;
+  --frame-bg:
+    radial-gradient(75% 60% at 15% 10%, rgba(18, 48, 224, 0.95), transparent 70%),
+    radial-gradient(70% 60% at 100% 55%, rgba(91, 77, 255, 0.7), transparent 70%),
+    radial-gradient(80% 55% at 25% 100%, rgba(0, 121, 255, 0.55), transparent 70%);
+}
+
+/* One mesh per slide: a colour that contrasts with the blue picture inside it and with its neighbours. */
+.cs-draft .td-hero-carousel.td-hero-framed[data-tone='orange'] {
+  --frame-base: #1a0a02;
+  --frame-bg:
+    radial-gradient(75% 60% at 15% 10%, rgba(255, 122, 26, 0.95), transparent 70%),
+    radial-gradient(70% 60% at 100% 55%, rgba(255, 60, 90, 0.6), transparent 70%),
+    radial-gradient(80% 55% at 25% 100%, rgba(255, 190, 60, 0.45), transparent 70%);
+}
+
+.cs-draft .td-hero-carousel.td-hero-framed[data-tone='magenta'] {
+  --frame-base: #1a0314;
+  --frame-bg:
+    radial-gradient(75% 60% at 15% 10%, rgba(255, 45, 138, 0.95), transparent 70%),
+    radial-gradient(70% 60% at 100% 55%, rgba(150, 40, 255, 0.6), transparent 70%),
+    radial-gradient(80% 55% at 25% 100%, rgba(255, 110, 160, 0.45), transparent 70%);
+}
+
+.cs-draft .td-hero-carousel.td-hero-framed[data-tone='emerald'] {
+  --frame-base: #02140c;
+  --frame-bg:
+    radial-gradient(75% 60% at 15% 10%, rgba(35, 200, 120, 0.9), transparent 70%),
+    radial-gradient(70% 60% at 100% 55%, rgba(0, 150, 130, 0.65), transparent 70%),
+    radial-gradient(80% 55% at 25% 100%, rgba(150, 230, 80, 0.4), transparent 70%);
+}
+
+.cs-draft .td-hero-carousel.td-hero-framed[data-tone='gold'] {
+  --frame-base: #1a1202;
+  --frame-bg:
+    radial-gradient(75% 60% at 15% 10%, rgba(255, 194, 26, 0.9), transparent 70%),
+    radial-gradient(70% 60% at 100% 55%, rgba(255, 120, 20, 0.6), transparent 70%),
+    radial-gradient(80% 55% at 25% 100%, rgba(255, 235, 120, 0.4), transparent 70%);
+}
+
+.cs-draft .td-hero-carousel.td-hero-framed[data-tone='coral'] {
+  --frame-base: #1a0505;
+  --frame-bg:
+    radial-gradient(75% 60% at 15% 10%, rgba(255, 77, 61, 0.95), transparent 70%),
+    radial-gradient(70% 60% at 100% 55%, rgba(255, 40, 120, 0.6), transparent 70%),
+    radial-gradient(80% 55% at 25% 100%, rgba(255, 150, 80, 0.45), transparent 70%);
+}
+
+.cs-draft .td-hero-carousel.td-hero-framed[data-tone='violet'] {
+  --frame-base: #0c0522;
+  --frame-bg:
+    radial-gradient(75% 60% at 15% 10%, rgba(122, 61, 255, 0.95), transparent 70%),
+    radial-gradient(70% 60% at 100% 55%, rgba(60, 40, 230, 0.65), transparent 70%),
+    radial-gradient(80% 55% at 25% 100%, rgba(200, 90, 255, 0.45), transparent 70%);
+}
+
+@media (max-width: 720px) {
+  .cs-draft .td-hero-carousel.td-hero-framed { border-radius: 18px; padding: 16px; }
+}
+
+/* Cut-out composites (transparent image with its own baked-in shadows): wider, and no box or box-shadow. */
+.cs-draft .td-figure.td-frame--wide img {
+  width: min(100%, 1180px);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---------- Forms reel: auto-playing eased scroll (src/js/formsReel.js) ---------- */
+.td-figure.td-frame.td-frame--reel { position: relative; padding: clamp(24px, 5vw, 64px); display: flex; justify-content: center; align-items: center; }
+.td-reel-window {
+  --reel-h: clamp(380px, 64vh, 600px);
+  position: relative; flex: 0 1 1000px; width: min(100%, 1000px); height: var(--reel-h);
+  overflow: hidden; border-radius: 16px; background: #fff;
+  box-shadow: 0 30px 70px -20px rgba(8, 20, 70, .55), 0 0 0 1px rgba(255, 255, 255, .5);
+}
+.td-reel-stage { position: absolute; top: 0; left: 0; width: 100%; transform-origin: 0 0; will-change: transform; }
+.td-figure.td-frame .td-reel-window .td-reel-img { display: block; width: 100%; max-width: none; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
+@media (max-width: 720px) { .td-frame--reel { padding: 16px; } .td-reel-window { --reel-h: 420px; } }

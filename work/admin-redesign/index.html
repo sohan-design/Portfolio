@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Redesign · Sohan Bhute</title>
+  <meta name="description" content="Case study: redesigning a feature-heavy LMS admin. Search and smarter navigation, simpler forms, Veda AI, a new website builder, and an analytics suite." />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/trainer-draft.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('portfolio-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-study="admin-redesign">
+  <div class="cs-overlay cs-draft" id="caseStudyAdminRedesign" data-project="admin-redesign" data-hero-intro role="dialog" aria-modal="true" aria-labelledby="td-title" aria-hidden="true">
+    <div class="cs-panel">
+      <article class="cs-content">
+        <div class="td-first-screen">
+          <header class="site-header">
+            <nav class="site-nav" aria-label="Primary">
+              <div class="nav-links">
+                <a class="nav-link" href="/" data-nav="home">Home</a>
+                <a class="nav-link" href="/more-work" data-nav="works">Works</a>
+                <a class="nav-link" href="/about" data-nav="about">About</a>
+                <a class="nav-link" href="/resume.pdf" download="Sohan-Bhute-Resume.pdf">Resume</a>
+              </div>
+              <div class="nav-social">
+                <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+                  <span class="theme-toggle-icons" aria-hidden="true">
+                    <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
+                    <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>
+                  </span>
+                  <span class="theme-toggle-tooltip">Dark mode</span>
+                </button>
+                <div class="nav-actions">
+                  <a class="btn-primary selection-control" href="https://www.linkedin.com/in/sohan-bhute/" target="_blank" rel="noopener">
+                    <span class="action-content">
+                      <span class="action-label">LinkedIn</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+                    </span>
+                    <span class="selection-handles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  </a>
+                  <button class="btn-primary selection-control" type="button" data-copy-email="sohan.work@proton.me">
+                    <span class="action-content">
+                      <span class="action-label">Email</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"></rect><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4H5.5A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"></path></svg>
+                    </span>
+                    <span class="selection-handles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  </button>
+                </div>
+              </div>
+            </nav>
+          </header>
+
+          <div class="td-hero-fill cs-hero-fill" aria-hidden="true">
+            <div class="td-hero-shader cs-hero-shader" data-hero-shader data-shader-color="#1857F5" data-shader-size="34" data-shader-speed="0.115"></div>
+          </div>
+
+          <section class="td-section td-hero" id="td-hero">
+            <div class="td-hero-intro">
+              <p class="td-kicker">Product Design · B2B SaaS · LMS Admin</p>
+              <h1 class="td-title" id="td-title">
+                <span class="td-title-line">Admin Redesign</span>
+              </h1>
+              <p class="td-sub">Making a feature-heavy LMS admin easier to use, smarter, and revenue-generating.</p>
+              <div class="td-stats">
+                <div class="td-stat"><strong>33</strong><span>Analytics pages, up from 3</span></div>
+                <div class="td-stat"><strong>6</strong><span>AI tools in Veda AI</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+
+        <figure class="td-hero-figure td-hero-carousel td-hero-framed" data-tone="blue" data-td-carousel data-interval="2080" aria-roledescription="carousel" aria-label="Admin empty states">
+          <div class="td-hero-carousel-viewport">
+            <img class="td-hero-carousel-slide is-active" src="/assets/case-study-admin-redesign/carousel/dynamic-segment.webp" alt="Dynamic Segment empty state with a learner filter and a 3D pie chart of learner avatars" width="1646" height="958" data-tone="orange" data-shadow="rgba(255, 122, 26, 0.72)" aria-hidden="false" />
+            <img class="td-hero-carousel-slide" src="/assets/case-study-admin-redesign/carousel/first-course.webp" alt="Create Your First Course empty state with stacked Course, Events, Playlist and Ebook folders" width="1646" height="958" data-tone="magenta" data-shadow="rgba(255, 45, 138, 0.72)" aria-hidden="true" loading="lazy" />
+            <img class="td-hero-carousel-slide" src="/assets/case-study-admin-redesign/carousel/first-course-cards.webp" alt="Create Your First Course empty state with floating course cards and prices" width="1646" height="958" data-tone="emerald" data-shadow="rgba(35, 200, 120, 0.7)" aria-hidden="true" loading="lazy" />
+            <img class="td-hero-carousel-slide" src="/assets/case-study-admin-redesign/carousel/promo-codes.webp" alt="Create Your Promo codes empty state with a promo code card and coins" width="1646" height="958" data-tone="gold" data-shadow="rgba(255, 194, 26, 0.7)" aria-hidden="true" loading="lazy" />
+            <img class="td-hero-carousel-slide" src="/assets/case-study-admin-redesign/carousel/announcements.webp" alt="Announcements empty state with a megaphone and a bell" width="1646" height="958" data-tone="coral" data-shadow="rgba(255, 77, 61, 0.72)" aria-hidden="true" loading="lazy" />
+            <img class="td-hero-carousel-slide" src="/assets/case-study-admin-redesign/carousel/workflow.webp" alt="Create Your Workflow empty state with abandoned cart, a 24 hour wait, email and WhatsApp alerts" width="1646" height="958" data-tone="violet" data-shadow="rgba(122, 61, 255, 0.74)" aria-hidden="true" loading="lazy" />
+          </div>
+        </figure>
+
+        <section class="td-section td-block" id="td-overview">
+          <h2 class="td-h">Overview</h2>
+          <p class="td-copy">The admin of a feature-heavy LMS had grown hard to use. I redesigned it around five moves: navigation, forms, AI, a website builder, and analytics.</p>
+          <p class="td-pull">Every move started with a real signal: usage data, sales demos, customer complaints, and enterprise calls.</p>
+        </section>
+
+        <section class="td-section td-block" id="td-challenge">
+          <h2 class="td-h">The Challenge</h2>
+          <p class="td-copy">How might we keep adding features without making the admin harder to use?</p>
+        </section>
+
+        <section class="td-section td-block" id="td-navigation">
+          <p class="td-kicker">The Approach</p>
+          <p class="td-num">01</p>
+          <h2 class="td-h">Too many features made the product hard to navigate, so we added search and a smarter menu</h2>
+          <p class="td-copy">Microsoft Clarity and PostHog showed users getting lost. A traditional sidebar could not hold this many features, so I studied how other complex products handle it and took inspiration from HubSpot. Search was loved from day one, missed clicks on the sidebar dropped, and people found what they came for.</p>
+          <figure class="td-figure td-frame td-frame--wide" data-tone="blue">
+            <img src="/assets/case-study-admin-redesign/navigation-menu-search.webp" alt="The new sidebar menu with its Products flyout, next to the search palette listing suggestions such as Veda AI, Home, Courses and Bundles" width="2400" height="1130" loading="lazy" />
+          </figure>
+        </section>
+
+        <section class="td-section td-block" id="td-forms">
+          <p class="td-num">02</p>
+          <h2 class="td-h">Forms had become as heavy as government paperwork, so we made them simple</h2>
+          <p class="td-copy">Years of additions had made even a simple enrollment painful. I removed fields that were unused or rarely used, then grouped the rest so each group shows why it matters. Optional tags let people skip what they do not need, and steppers break up the longest forms. Grouped forms looked better than linear ones and were a big success.</p>
+          <figure class="td-figure td-frame td-frame--reel" data-tone="sky" data-reel>
+            <img src="/assets/case-study-admin-redesign/forms-scroll.webp" alt="The redesigned Create Test form playing through its numbered groups: Basic Details, Rules and Instructions, Due Dates and Extensions, Late Submission Penalty and AI Evaluations" width="2000" height="2600" loading="lazy" />
+          </figure>
+        </section>
+
+        <section class="td-section td-block" id="td-ai">
+          <p class="td-num">03</p>
+          <h2 class="td-h">Nobody wants redundant work in 2026, so we built Veda AI</h2>
+          <p class="td-copy">Sales demos kept asking for AI to take over repetitive tasks like evaluating submissions, generating content, interviewing learners, and summarising. Veda AI is the all-in-one answer.</p>
+          <ul class="td-points">
+            <li>
+              <p class="td-point-label">AI Question Bank</p>
+              <p class="td-point-desc">Generates question banks for assessments.</p>
+            </li>
+            <li>
+              <p class="td-point-label">AI Evaluators</p>
+              <p class="td-point-desc">Evaluates learner submissions.</p>
+            </li>
+            <li>
+              <p class="td-point-label">AI Companion</p>
+              <p class="td-point-desc">A study companion for learners.</p>
+            </li>
+            <li>
+              <p class="td-point-label">AI Interviewer and Viva</p>
+              <p class="td-point-desc">Takes learner interviews and runs viva sessions.</p>
+            </li>
+            <li>
+              <p class="td-point-label">AI Summarizer</p>
+              <p class="td-point-desc">Summarises any content, for admins and learners.</p>
+            </li>
+          </ul>
+          <p class="td-copy">Under the hood, Veda AI is an orchestrator. It judges how much thinking a task needs and hands it to the right model, some tasks to Opus and others to Grok. That keeps pricing in line with competitors while offering more.</p>
+          <figure class="td-figure td-frame" data-tone="indigo">
+            <img src="/assets/case-study-admin-redesign/veda-ai-setup.webp" alt="Veda AI setup assistant: a guided chat that helps an admin name and personalise their AI companion" width="2000" height="1372" loading="lazy" />
+          </figure>
+        </section>
+
+        <section class="td-section td-block" id="td-builder">
+          <p class="td-num">04</p>
+          <h2 class="td-h">The old website builder held the LMS back, so we built a new one in three months</h2>
+          <p class="td-copy">It drew the most complaints, but nine developers already at their limit and one designer could not build a full website builder. With Claude Opus, a PM, a few good interns, and me, we did it in three months. Alpha went well, and beta with real customers surfaced the genuine problems. We shipped it and we are proud of it.</p>
+          <figure class="td-figure td-frame" data-tone="blue">
+            <img src="/assets/case-study-admin-redesign/website-builder.webp" alt="The new website builder: a visual editor with a properties panel, a live page canvas and a context menu on a selected element" width="2400" height="1287" loading="lazy" />
+          </figure>
+        </section>
+
+        <section class="td-section td-block" id="td-analytics">
+          <p class="td-num">05</p>
+          <h2 class="td-h">Enterprise customers needed deeper data, so analytics became a product of its own</h2>
+          <p class="td-copy">We joined calls with enterprise customers, the top 10% whose money runs the org, took their requirements, and found the sweet spots. We shipped analytics one by one until three pages became a suite of 33, sold separately from the main plan.</p>
+          <figure class="td-figure td-frame" data-tone="sky">
+            <img src="/assets/case-study-admin-redesign/learner-analytics.webp" alt="The learner analytics page: an AI overview, key stats, course progress, certifications and time-on-course charts" width="2400" height="1581" loading="lazy" />
+          </figure>
+        </section>
+
+        <section class="td-section td-block" id="td-impact">
+          <h2 class="td-h">The Impact</h2>
+          <div class="td-stats">
+            <div class="td-stat"><strong>33</strong><span>Analytics pages, up from 3</span></div>
+            <div class="td-stat"><strong>6</strong><span>AI tools in Veda AI</span></div>
+            <div class="td-stat"><strong>3 months</strong><span>To ship the new website builder</span></div>
+          </div>
+          <p class="td-copy">Easier navigation and simpler forms, AI that takes over repetitive work, a builder customers wanted, and analytics sold on its own.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/formsReel.js"></script>
+</body>
+</html>

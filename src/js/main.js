@@ -672,7 +672,8 @@ function initCopyEmail() {
         ios: '/work/putting-common-sense-back-into-ios',
         'ai-process': '/work/design-engineering-the-new-ai-process',
         'tech-for-humans': '/work/tech-for-humans',
-        'app-graphics': '/work/app-graphics-automation'
+        'app-graphics': '/work/app-graphics-automation',
+        'admin-redesign': '/work/admin-redesign'
       };
       var modals = {};
       Array.prototype.forEach.call(document.querySelectorAll('.pm-overlay'), function (m) {

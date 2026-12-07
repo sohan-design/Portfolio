@@ -18,6 +18,7 @@ const MPA_ROUTES = [
   '/work/design-engineering-the-new-ai-process',
   '/work/tech-for-humans',
   '/work/app-graphics-automation',
+  '/work/admin-redesign',
 ];
 
 function isViteInternalPath(pathname) {
@@ -86,6 +87,7 @@ export default defineConfig({
         ios: resolve(__dirname, 'work/putting-common-sense-back-into-ios/index.html'),
         aiProcess: resolve(__dirname, 'work/design-engineering-the-new-ai-process/index.html'),
         appGraphics: resolve(__dirname, 'work/app-graphics-automation/index.html'),
+        adminRedesign: resolve(__dirname, 'work/admin-redesign/index.html'),
         techForHumans: resolve(__dirname, 'work/tech-for-humans/index.html'),
       },
     },
