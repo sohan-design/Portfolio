@@ -326,7 +326,8 @@ html[data-theme="dark"] .cs-draft .cs-panel {
   transition: box-shadow 0.08s ease;
 }
 
-.cs-draft .td-hero-figure:not(.td-hero-carousel) img {
+.cs-draft .td-hero-figure:not(.td-hero-carousel) img,
+.cs-draft .td-hero-figure:not(.td-hero-carousel) video {
   display: block;
   width: 100%;
   height: 100%;
