@@ -11,15 +11,15 @@ var STUDIES = [
     img: '/assets/homepage-v2/card-trainer.webp',
     alt: 'Edmingle trainer marketing collage: brand, offices and flexible pricing plans',
     meta: 'B2B SaaS · Branding',
-    title: 'How did a B2B trainer dashboard unlock <strong>40% more sales</strong>?',
+    title: 'Rebranding Journey: From legacy LMS to a brand people <strong>trust, find and stay with</strong>',
   },
   {
     key: 'admin-redesign',
     url: '/work/admin-redesign',
-    img: '/assets/homepage-v2/card-admin-redesign.svg',
-    alt: 'Admin redesign case study',
-    meta: 'B2B SaaS · Admin',
-    title: 'Admin redesign <strong>case study</strong>',
+    img: '/assets/homepage-v2/card-admin-redesign.webp',
+    alt: 'The Edmingle admin dashboard overview: enrollments, revenue and bounce rate on a dark blue gradient',
+    meta: 'Enterprise SaaS · Admin',
+    title: 'Redesigning an enterprise SaaS admin to open <strong>new revenue streams</strong>',
   },
   {
     key: 'whitelabel',
@@ -27,7 +27,7 @@ var STUDIES = [
     img: '/assets/homepage-v2/card-white-label.webp',
     alt: 'White-label learner dashboard with continue learning, courses and today’s classes',
     meta: 'B2B SaaS · White-Label LMS',
-    title: 'How did a white-label learner dashboard unlock <strong>40% more sales</strong>?',
+    title: 'A white-label learner dashboard that unlocked <strong>40% more sales</strong>',
   },
 ];
 

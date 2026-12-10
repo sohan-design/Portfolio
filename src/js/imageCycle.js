@@ -15,7 +15,10 @@ function mount(fig) {
   if (reduce) return;
 
   function tick() {
+    // The next image fades in on top while the current one stays solid underneath, so the frame never dips.
+    imgs.forEach(function (im) { im.classList.remove('is-prev'); });
     imgs[i].classList.remove('is-on');
+    imgs[i].classList.add('is-prev');
     i = (i + 1) % imgs.length;
     imgs[i].classList.add('is-on');
   }
