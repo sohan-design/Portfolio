@@ -1156,6 +1156,7 @@ html[data-theme='dark'] .site-cta--dither {
 }
 
 /* Gutter-aligned pages: start on the same left edge as the section headings. */
+body[data-study-end] .site-cta--dither .cta-inner,
 body[data-page="home"] .site-cta--dither .cta-inner,
 body[data-page="about"] .site-cta--dither .cta-inner,
 body[data-page="work"] .site-cta--dither .cta-inner {

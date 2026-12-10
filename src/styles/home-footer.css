@@ -1,7 +1,7 @@
 /* Staging homepage footer: Say hello wordmark (src/js/homeFooter.js). */
 
 /* The wordmark sits where the park scene did, with the canvas carrying the headroom above the word (so scattered pixels are not clipped). */
-body[data-page='home'] .cta-scene--hello {
+:is(body[data-page='home'], body[data-study-end]) .cta-scene--hello {
   position: relative;
   /* Full page width; the word itself is inset to the text column in the script. */
   width: 100%;
@@ -9,7 +9,7 @@ body[data-page='home'] .cta-scene--hello {
   pointer-events: none;
 }
 
-body[data-page='home'] .cta-scene--hello .cta-scene-canvas {
+:is(body[data-page='home'], body[data-study-end]) .cta-scene--hello .cta-scene-canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -18,13 +18,13 @@ body[data-page='home'] .cta-scene--hello .cta-scene-canvas {
 
 /* Desktop: wordmark, "Currently in" label, new title, no copyright line. */
 @media (min-width: 481px) {
-  body[data-page='home'] .cta-scene:not(.cta-scene--hello) { display: none; }
-  body[data-page='home'] .hf-m { display: none; }
-  body[data-page='home'] .site-cta .cta-colophon { display: none; }
+  :is(body[data-page='home'], body[data-study-end]) .cta-scene:not(.cta-scene--hello) { display: none; }
+  :is(body[data-page='home'], body[data-study-end]) .hf-m { display: none; }
+  :is(body[data-page='home'], body[data-study-end]) .site-cta .cta-colophon { display: none; }
 }
 
 /* Phones (<=480px): untouched — original park scene, number and "Contact me". */
 @media (max-width: 480px) {
-  body[data-page='home'] .cta-scene--hello { display: none; }
-  body[data-page='home'] .hf-d { display: none; }
+  :is(body[data-page='home'], body[data-study-end]) .cta-scene--hello { display: none; }
+  :is(body[data-page='home'], body[data-study-end]) .hf-d { display: none; }
 }

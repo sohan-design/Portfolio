@@ -22,7 +22,7 @@
     })();
   </script>
 </head>
-<body data-study="whitelabel">
+<body data-study="whitelabel" data-study-end>
   <div class="cs-overlay cs-draft" id="caseStudyWhitelabel" data-project="whitelabel" data-hero-intro role="dialog" aria-modal="true" aria-labelledby="td-title" aria-hidden="true">
     <div class="cs-panel">
       <article class="cs-content">
@@ -103,7 +103,7 @@
           <h2 class="td-h">A modern learning experience</h2>
           <p class="td-copy">Redesigned the interface with intuitive navigation, improved discoverability, and a more engaging visual language to make learning effortless.</p>
           <figure class="td-figure">
-            <img src="/assets/case-study-white-label/learner-app.png" alt="Modernized learner experience across web and mobile" />
+            <img src="/assets/case-study-white-label/design-system-1.png" alt="Learner course player with the lesson list, video lesson and discussions" />
           </figure>
         </section>
 
@@ -111,8 +111,11 @@
           <p class="td-num">02</p>
           <h2 class="td-h">Designed for white-label complexity</h2>
           <p class="td-copy">Every client had a unique brand identity. Creating a consistent, high-quality experience across different branding requirements meant carefully evaluating every screen and scenario.</p>
-          <figure class="td-figure">
-            <img src="/assets/case-study-white-label/marketing-banner.png" alt="White-label learner home adapting across brand treatments" />
+          <figure class="td-figure td-cycle" data-cycle data-interval="900">
+            <img src="/assets/case-study-white-label/brand-blue.webp" alt="White-label learner home adapting across brand colours: blue, green, orange and purple" width="2000" height="1334" loading="lazy" />
+            <img src="/assets/case-study-white-label/brand-green.webp" alt="" aria-hidden="true" width="2000" height="1334" loading="lazy" />
+            <img src="/assets/case-study-white-label/brand-orange.webp" alt="" aria-hidden="true" width="2000" height="1334" loading="lazy" />
+            <img src="/assets/case-study-white-label/brand-purple.webp" alt="" aria-hidden="true" width="2000" height="1334" loading="lazy" />
           </figure>
         </section>
 
@@ -121,7 +124,7 @@
           <h2 class="td-h">A scalable design foundation</h2>
           <p class="td-copy">Introduced a design system to ensure consistency and support future feature development. The system made it easier to maintain and expand the experience without compromising quality.</p>
           <figure class="td-figure">
-            <img src="/assets/case-study-white-label/design-system-1.png" alt="Design system foundations for the learner experience" />
+            <img src="/assets/case-study-white-label/design-system-overview.webp" alt="Design system foundations for the learner experience: dashboard, course player, achievements and assessment components" width="2000" height="1125" loading="lazy" />
           </figure>
         </section>
 
@@ -130,7 +133,7 @@
           <h2 class="td-h">Bringing visual depth to learning</h2>
           <p class="td-copy">With AI-assisted design tools not yet part of the workflow, we crafted illustrations with vibrant colors and depth, breaking the monotony of brand-color-heavy interfaces while preserving each client’s identity.</p>
           <figure class="td-figure">
-            <img src="/assets/case-study-white-label/design-system-3.png" alt="Illustration and visual depth across the learner interface" />
+            <img src="/assets/case-study-white-label/illustrations.webp" alt="A set of 3D illustrations used across the learner interface: hourglass, calendar, door, cash, gift, chat, compass and more" width="2000" height="1125" loading="lazy" />
           </figure>
         </section>
 
@@ -148,5 +151,7 @@
   </div>
 
   <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/studyEnd.js"></script>
+  <script type="module" src="/src/js/imageCycle.js"></script>
 </body>
 </html>

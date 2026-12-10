@@ -1001,3 +1001,25 @@ html[data-theme="dark"] .cs-draft .cs-panel {
 .td-reel-stage { position: absolute; top: 0; left: 0; width: 100%; transform-origin: 0 0; will-change: transform; }
 .td-figure.td-frame .td-reel-window .td-reel-img { display: block; width: 100%; max-width: none; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
 @media (max-width: 720px) { .td-frame--reel { padding: 16px; } .td-reel-window { --reel-h: 420px; } }
+
+/* ---------- More case studies, at the end of a study (src/js/studyEnd.js) ---------- */
+.cs-draft .td-more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: 28px;
+}
+.cs-draft .td-more-card { display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; }
+.cs-draft .td-more-media { display: block; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 10; background: rgba(255, 255, 255, .06); }
+.cs-draft .td-more-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.cs-draft .td-more-card:hover .td-more-media img,
+.cs-draft .td-more-card:focus-visible .td-more-media img { transform: scale(1.04); }
+.cs-draft .td-more-meta { margin-top: 6px; font-size: 14px; font-weight: 600; color: #00a6ff; }
+.cs-draft .td-more-title { font-size: 20px; line-height: 1.3; }
+.cs-draft .td-more-title strong { font-weight: 700; }
+@media (max-width: 720px) { .cs-draft .td-more-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Image cycle (src/js/imageCycle.js): the images stack and take turns ---------- */
+.cs-draft .td-cycle { position: relative; aspect-ratio: 2000 / 1334; overflow: hidden; border-radius: 10px; }
+.cs-draft .td-cycle img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s ease; }
+.cs-draft .td-cycle img.is-on { opacity: 1; }
